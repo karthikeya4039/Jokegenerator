@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😂</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🎭 Random Joke Generator</h1>
+            <p class="subtitle">Get ready to laugh with our collection of hilarious jokes!</p>
+        </header>
+
+        <main class="joke-container">
+            {% if setup %}
+                <div class="joke-setup">{{ setup }}</div>
+                {% if punchline %}
+                    <div class="joke-punchline">{{ punchline }}</div>
+                {% endif %}
+            {% else %}
+                <div class="error-message">
+                    <span class="emoji">😅</span>
+                    <p>{{ setup }}</p>
+                    {% if punchline %}
+                        <small>{{ punchline }}</small>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </main>
+
+        <div class="button-container">
+            <a href="/" class="joke-button" id="jokeButton">
+                <span id="buttonText">🤣 Get Another Joke</span>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p>Made with ❤️ for endless entertainment</p>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
